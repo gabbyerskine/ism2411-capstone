@@ -2,14 +2,35 @@ import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
 
-# Load the finance dataset
-df = pd.read_csv("data/capstone_finance.csv")
+# Standardize column names
+df.columns = (
+    df.columns
+    .str.strip()
+    .str.lower()
+    .str.replace(" ", "_")
+)
 
-# Display the first five rows
-print(df.head())
+# Display updated column names
+print(df.columns)
 
-# Display the number of rows and columns
-print(df.shape)
+# Clean industry names
+df["industry"] = df["industry"].str.strip().str.title()
 
-# Display information about the dataset
-print(df.info())
+# Check industry categories
+print(df["industry"].value_counts())
+
+# Fix industry spelling errors
+df["industry"] = df["industry"].replace({
+    "Resturants": "Restaurants",
+    "Constrction": "Construction"
+})
+
+# Display corrected categories
+print(df["industry"].value_counts())
+
+# Check for missing values
+print("Missing values:")
+print(df.isnull().sum())
+
+# Check for duplicate rows
+print("Duplicate rows:", df.duplicated().sum())
