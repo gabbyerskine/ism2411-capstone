@@ -2,6 +2,9 @@ import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
 
+# Load the finance dataset
+df = pd.read_csv("data/capstone_finance.csv")
+
 # Standardize column names
 df.columns = (
     df.columns
@@ -27,13 +30,6 @@ df["industry"] = df["industry"].replace({
 
 # Display corrected categories
 print(df["industry"].value_counts())
-
-# Check for missing values
-print("Missing values:")
-print(df.isnull().sum())
-
-# Check for duplicate rows
-print("Duplicate rows:", df.duplicated().sum())
 
 
 # Clean application dates
@@ -84,6 +80,28 @@ df["profit"] = pd.to_numeric(
 print("\nProfit Results:")
 print(df["profit"].head())
 
+# Check and remove duplicate rows
+print("Duplicate rows:", df.duplicated().sum())
+
+df = df.drop_duplicates()
+
+print("Rows after removing duplicates:", len(df))
+df["employees"] = df["employees"].astype("Int64")
+
+# Replace impossible employee values with missing values
+print("Invalid employee values:", (df["employees"] == 9999).sum())
+
+df.loc[df["employees"] == 9999, "employees"] = pd.NA
+
+# Check for missing values after cleaning
+print("\nMissing Values After Cleaning:")
+print(df.isnull().sum())
+
 # Check updated data types
 print("\nUpdated Data Types:")
 print(df.dtypes)
+
+# Check descriptive statistics for unusual values
+print("\nDescriptive Statistics:")
+print(df.describe().to_string())
+
