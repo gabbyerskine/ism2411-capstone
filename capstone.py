@@ -108,3 +108,14 @@ print(df.dtypes)
 print("\nDescriptive Statistics:")
 print(df.describe().to_string())
 
+# Data Cleaning Decisions:
+# - Standardized column names to lowercase with underscores.
+# - Removed extra spaces and standardized industry names.
+# - Corrected "Resturants" to "Restaurants" and "Constrction" to "Construction".
+# - Converted application dates to datetime format. Invalid and blank dates were left missing.
+# - Removed dollar signs and commas from loan amounts and profit values.
+# - Preserved negative profit values because they represent losses for the bank.
+# - Removed 40 exact duplicate rows.
+# - Replaced 3 impossible employee values (9999) with missing values.
+# - Replaced missing region values with "Unknown".
+# - Left missing credit scores as missing because they could not be reliably determined.
