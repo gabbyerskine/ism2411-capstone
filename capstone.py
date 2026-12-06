@@ -93,6 +93,9 @@ print("Invalid employee values:", (df["employees"] == 9999).sum())
 
 df.loc[df["employees"] == 9999, "employees"] = pd.NA
 
+# Replace missing regions with Unknown
+df["region"] = df["region"].fillna("Unknown")
+
 # Check for missing values after cleaning
 print("\nMissing Values After Cleaning:")
 print(df.isnull().sum())
