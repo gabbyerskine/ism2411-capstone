@@ -1,5 +1,9 @@
 # ism2411-capstone
 
+[![Watch my capstone presentation](https://img.youtube.com/vi/ZyxHv3ODJ6M/0.jpg)](https://youtu.be/ZyxHv3ODJ6M)
+
+**Capstone Presentation:** [Watch my video on YouTube](https://youtu.be/ZyxHv3ODJ6M)
+
 Author: Gabby Erskine
 
 # Small-Business Loan Portfolio Analysis
@@ -58,12 +62,22 @@ After removing duplicates, the dataset contained 4,960 rows.
 
 ## How to Run
 
-Run the following command in the project terminal:
+Install the required packages:
+`pip install pandas matplotlib seaborn`
 
-```bash
-python3 capstone.py
-```
+Run the analysis:
+`python3 capstone.py`
+
+The script generates three charts and saves the cleaned dataset in the data folder.
+
 
 ## Results and Findings
 
-Analysis and findings will be added after completing the three project questions.
+### 1. Default Rates by Credit Score
+The default rate increased as credit scores decreased. Borrowers with credit scores below 600 had a default rate of 27.34%, compared to only 3.30% for borrowers with scores of 750 or higher. This shows that lower credit scores are associated with a higher likelihood of default.
+
+### 2. Profitability by Industry
+Technology had the highest average profit per loan at $3,227.20, followed by Professional Services at $2,414.25 and Healthcare at $2,410.85. Restaurants had the largest average loss at $6,694.63 per loan. Construction, Retail, and Agriculture also had negative average profits.
+
+### 3. Interest Rates and Loan Profitability
+Borrowers with lower credit scores paid higher interest rates. However, the additional interest was not enough to cover the losses. Borrowers with scores below 600 paid an average interest rate of 14.38%, but still resulted in an average loss of $5,546.27 per loan. Borrowers with scores of 700 or higher had positive average profits.
