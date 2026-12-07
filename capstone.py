@@ -148,6 +148,21 @@ default_rates = df.groupby(
 print("\nDefault Rates by Credit Score:")
 print(default_rates.round(2))
 
+# Create chart for Question 1
+plt.figure(figsize=(8, 5))
+
+default_rates.plot(kind="bar")
+
+plt.title("Default Rates by Credit Score")
+plt.xlabel("Credit Score Range")
+plt.ylabel("Default Rate (%)")
+
+plt.tight_layout()
+plt.savefig("charts/default_rates_by_credit_score.png", dpi=150, bbox_inches="tight")
+plt.show()
+
+# Default rates increase as credit scores decrease.
+
 # Question 2: Profitability by Industry
 
 # Calculate average profit for each industry
@@ -155,6 +170,21 @@ industry_profit = df.groupby("industry")["profit"].mean().sort_values()
 
 print("\nAverage Profit by Industry:")
 print(industry_profit.round(2))
+# Create chart for Question 2
+plt.figure(figsize=(10, 6))
+
+industry_profit.plot(kind="bar")
+
+plt.title("Average Loan Profit by Industry")
+plt.xlabel("Industry")
+plt.ylabel("Average Profit ($)")
+
+plt.axhline(y=0, color="black", linewidth=0.8)
+plt.tight_layout()
+plt.savefig("charts/profit_by_industry.png", dpi=150, bbox_inches="tight")
+plt.show()
+
+# Technology has the highest average profit, while Restaurants has the largest average loss.
 
 # Question 3: Interest Rates and Loan Profitability
 
@@ -166,6 +196,26 @@ risk_analysis = df.groupby(
     average_interest_rate=("interest_rate", "mean"),
     average_profit=("profit", "mean")
 )
+# Create chart for Question 3
+plt.figure(figsize=(9, 5))
+
+risk_analysis["average_profit"].plot(kind="bar")
+
+plt.title("Average Loan Profit by Credit Score")
+plt.xlabel("Credit Score Range")
+plt.ylabel("Average Profit ($)")
+
+plt.axhline(y=0, color="black", linewidth=0.8)
+plt.tight_layout()
+plt.savefig("charts/profit_by_credit_score.png", dpi=150, bbox_inches="tight")
+plt.show()
+
+# Borrowers with credit scores below 700 have negative average profits despite paying higher interest rates.
 
 print("\nInterest Rates and Profit by Credit Score:")
 print(risk_analysis.round(2))
+
+# Save cleaned dataset
+df.to_csv("data/clean_data.csv", index=False)
+
+print("\nCapstone complete. Clean data saved to data/clean_data.csv")
