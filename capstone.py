@@ -155,3 +155,17 @@ industry_profit = df.groupby("industry")["profit"].mean().sort_values()
 
 print("\nAverage Profit by Industry:")
 print(industry_profit.round(2))
+
+# Question 3: Interest Rates and Loan Profitability
+
+# Compare average interest rates and profits by credit score
+risk_analysis = df.groupby(
+    "credit_score_range",
+    observed=False
+).agg(
+    average_interest_rate=("interest_rate", "mean"),
+    average_profit=("profit", "mean")
+)
+
+print("\nInterest Rates and Profit by Credit Score:")
+print(risk_analysis.round(2))
