@@ -119,3 +119,31 @@ print(df.describe().to_string())
 # - Replaced 3 impossible employee values (9999) with missing values.
 # - Replaced missing region values with "Unknown".
 # - Left missing credit scores as missing because they could not be reliably determined.
+
+# Question 1: Default Rate and Credit Scores
+
+# Check loan status categories
+print("\nLoan Status Counts:")
+print(df["loan_status"].value_counts())
+
+# Check credit score range
+print("\nCredit Score Range:")
+print(df["credit_score"].describe())
+
+# Group loans by credit score
+df["credit_score_range"] = pd.cut(
+    df["credit_score"],
+    bins=[0, 599, 649, 699, 749, 850],
+    labels=["Below 600", "600-649", "650-699", "700-749", "750+"]
+)
+
+# Calculate default rates by credit score range
+default_rates = df.groupby(
+    "credit_score_range",
+    observed=False
+)["loan_status"].apply(
+    lambda x: (x == "Default").mean() * 100
+)
+
+print("\nDefault Rates by Credit Score:")
+print(default_rates.round(2))
