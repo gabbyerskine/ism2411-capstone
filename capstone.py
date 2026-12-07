@@ -1,3 +1,17 @@
+"""
+ISM2411 Capstone — Small-Business Loan Portfolio Analysis
+Author: Gabby Erskine
+Date: December 2026
+
+Business Questions:
+1. How does the default rate change as credit scores fall?
+2. Which industries make the bank money, and which lose it?
+3. Do riskier borrowers pay enough extra interest to cover the losses?
+
+AI Disclosure:
+No AI used
+"""
+
 import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
