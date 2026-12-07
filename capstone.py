@@ -147,3 +147,11 @@ default_rates = df.groupby(
 
 print("\nDefault Rates by Credit Score:")
 print(default_rates.round(2))
+
+# Question 2: Profitability by Industry
+
+# Calculate average profit for each industry
+industry_profit = df.groupby("industry")["profit"].mean().sort_values()
+
+print("\nAverage Profit by Industry:")
+print(industry_profit.round(2))
